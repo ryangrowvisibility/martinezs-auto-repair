@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  /* dark-mode-warm: warm charcoal ground, sand text, desert-amber accent */
+  --background: oklch(0.17 0.012 60);
+  --surface: oklch(0.21 0.016 62);
+  --surface-2: oklch(0.25 0.02 64);
+  --foreground: oklch(0.93 0.018 78);
+  --muted: oklch(0.74 0.022 78);
+  --faint: oklch(0.55 0.02 72);
+  --accent: oklch(0.76 0.15 62);
+  --accent-deep: oklch(0.66 0.16 52);
+  --on-accent: oklch(0.18 0.02 60);
+  --border: oklch(0.32 0.02 66);
+  --border-strong: oklch(0.42 0.03 66);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background: var(--background) !important;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background) !important;
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer-heat {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.heat {
+  animation: shimmer-heat 5s ease-in-out infinite;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
